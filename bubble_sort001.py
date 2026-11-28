@@ -8,7 +8,7 @@ def bubble(arr,sorted=[]):
 	while unsorted:
 		unsorted = False
 		counter += 1
-		print(counter)
+		print('counter ->' ,counter)
 		if counter == length:
 			break
 		for k in range(len(arr)):
@@ -23,7 +23,7 @@ def bubble(arr,sorted=[]):
 					arr[k+1] = sorted[k]
 					print(arr)
 			except:
-				print('error')
+				print('error::\n::')
 				unsorted = True
 	return arr
 	
