@@ -27,6 +27,20 @@ def bubble(arr,sorted=[]):
 				unsorted = True
 	return arr
 	
+	
+def bs(n):
+	length = len(n)
+	while length >= 0:
+		for i in range(length - 1):
+			if n[i] > n[i+1]:
+				next = n[i+1]
+				prev = n[i]
+				#n[i], n[i+1] = n[i+1], n[i]
+				n[i] = next #in-place mutation
+				n[i+1] = prev
+		length -= 1
+	return n
+	
 
 
 list = [4,3,2,1, 7,9,8,12,60]

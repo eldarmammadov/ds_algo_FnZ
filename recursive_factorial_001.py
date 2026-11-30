@@ -1,12 +1,12 @@
 
 
-def fib(n, multiplied=1, list=[]):
+def fib(n, multiplied=1, max_=[]):
 	if n > 0:
 		multiplied *= n
-		list.append(multiplied) 
+		max_.append(multiplied) 
 		fib(n -1, multiplied)
-	max_ = maximum(list)
-	return max_
+	#max_ = maximum(list) #no need just the last one in call stack is the biggest
+	return max_[-1]
 	
 	
 	
@@ -21,6 +21,13 @@ def maximum(list):
 			list[a+1] = prev
 	return list[-1]
 			
+			
+			
+def f(n):
+"""the very best way to write factorial found a day later, <<return f(n-1) * n >> was taken by me from another resource,...f = factorial(n-1) \n return f * n"""
+	if n == 1:
+		return 1
+	return f(n-1)*n
 	
 
 
