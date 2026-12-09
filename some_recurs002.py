@@ -2,7 +2,7 @@ def mValue(n,max=None):
 """ I wrote some recursive f(), main nuisance in recursive f()
 	is that main frame should call recurive, and return value,
 	otherwise value reached at the top stack (LastoneofIFO) vanishes
-	between recursively returning backs"""
+	between recursively returning backs."""
     if not max:
         max = n[0]
     #base case
