@@ -12,16 +12,20 @@ def gcdIter2(a,b, counter=0):
 	
 frame = 0
 def gcdRecur(a,b):
+"""added comments and prints and variable mechanism through this article https://understanding-recursion.readthedocs.io/en/latest/05%20Swapped.html"""
 	global frame
-	print('frame #: ', frame)
+	print('frame #: \t', frame)
 	if a > b:
 		c = a % b
 		if c == 0:
-			print('base #: ', frame)
+			print('\tbase #: ', frame)
 			return b
-		print('recurr frame #: ', frame)
 		frame += 1
-		return gcdRecur(b, c)
+		print('recurr frame #: \t', frame)
+		r = gcdRecur(b, c)
+		frame -= 1
+		print('recurr frame #: \t', frame, '\tr>>',r)
+		return r
 	else:
 		print('swapping paramteres in frame #: ', frame)
 		return gcdRecur(b,a)
