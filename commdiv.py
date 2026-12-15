@@ -65,9 +65,11 @@ def rec(a, res=[]):
 #recrsively get int to str
 #with %
 count = 0
-def modConb(a,res=[]):
+def modConb(a,res=None):
+	if res is None:
+		res = []
 	global count
-	print('count\t', count)
+	print('count\t', count,'\n')
 	print('a\t',a)
 	print('res\t',res)
 	if a // 10 == 0:
@@ -80,9 +82,10 @@ def modConb(a,res=[]):
 	print('r\t\t',r)
 	res.append(r)
 	count += 1
-	return modConb(a // 10)
+	return modConb(a // 10,res)
 	
-modConb(1230)	
+a = [chr(r) for r in modConb(1230)]	
+b = [ord(rr) for rr in a]
 	
 	
 	
