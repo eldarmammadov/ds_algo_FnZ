@@ -62,4 +62,31 @@ def rec(a, res=[]):
 	return res
 		
 	
+#recrsively get int to str
+#with %
+count = 0
+def modConb(a,res=[]):
+	global count
+	print('count\t', count)
+	print('a\t',a)
+	print('res\t',res)
+	if a // 10 == 0:
+		print('here')
+		res.append(a)
+		return res
+	r= a % 10
+	print('a\t',a)
+	print('res\t',res)
+	print('r\t\t',r)
+	res.append(r)
+	count += 1
+	return modConb(a // 10)
+	
+modConb(1230)	
+	
+	
+	
+	
+	
+	
 	
