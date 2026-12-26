@@ -14,8 +14,8 @@ def partition(arr, low, high):
 		
 def mergesort(array, low, high):
 	if low < high:
-		print('array\t',array)
-		middle = (low+high)/2
+		print('array\t',array,'low\t', low,'high\t', high)
+		middle = (low+high)//2
 		print('middle\t',middle)
 		mergesort(array, low, middle)
 		print([0]*12)
@@ -32,9 +32,12 @@ def merge(s,low,middle,high):
 		if i <= middle:
 			print(buffer1)
 			buffer1.append(s[i])
+		i += 1
 	for i in range(middle+1, high):
+		print('middle +', middle)
 		if i <= high:
 			buffer2.append(s[i])
+		i += 1
 	i = low
 	while buffer1 or buffer2:
 		if buffer1[i] <= buffer2[i]:
