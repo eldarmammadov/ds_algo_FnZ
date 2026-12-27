@@ -7,30 +7,31 @@ def ms(array, buffer=None):
 	if length == 1:
 		print('array[0]>>>',array[0])
 		print('buffer\t', buffer)
-		return ms_merge(array[0], buffer)
+		result= ms_merge(array[0], buffer)
+		return tuple(result)
 	else:
-		ms(array[:middle])
-		ms(array[middle:])
+		ms(array[:middle], buffer)
+		ms(array[middle:], buffer)
 	print('finish')
 	
 	
-def ms_merge(value,array=None):
-	if array is None:
-		array =[]
+def ms_merge(value,array):
 	print('entered :: buffer list::', array, 'merging:: value::',value)
 	if array:
 		for i in range(len(array)):
-			print('\t\ti',i,'\t','array\t',array)
+			print('\t\ti',i,'\t','array\t',array, value)
 			if array[i] < value:
+				print('IF\n')
 				array.append(0)
-				array[i+1].append(value)
+				array.append(value)
 				print('if:\t',array[i],array[i+1])
 			else:
+				print('ELSE')
 				array.append(0)
 				print(array[i],array[i+1])
 				array[i],array[i+1]=value,array[i]
 				print('else:\t',array[i],array[i+1])
 	else:
 		array.append(value)
-	print('\n::merged::\t',array)
-	return array
+	print('\n::merged::\t',set(array))
+	return tuple(array)
