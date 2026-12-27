@@ -8,7 +8,7 @@ def ms(array, buffer=None):
 		print('array[0]>>>',array[0])
 		print('buffer\t', buffer)
 		result= ms_merge(array[0], buffer)
-		return tuple(result)
+		return result
 	else:
 		ms(array[:middle], buffer)
 		ms(array[middle:], buffer)
@@ -20,18 +20,18 @@ def ms_merge(value,array):
 	if array:
 		for i in range(len(array)):
 			print('\t\ti',i,'\t','array\t',array, value)
-			if array[i] < value:
-				print('IF\n')
-				array.append(0)
+			if array[-1-i] < value:
+				buff = array[:i]
+				buffh=array[i:]
 				array.append(value)
-				print('if:\t',array[i],array[i+1])
-			else:
-				print('ELSE')
-				array.append(0)
-				print(array[i],array[i+1])
-				array[i],array[i+1]=value,array[i]
-				print('else:\t',array[i],array[i+1])
+				array.extend(buff)
+				array.extend(buffh)
+				break
+		else:
+			buff2 = array[:]
+			array[0]=value
+			array.extend(buff2)
 	else:
 		array.append(value)
-	print('\n::merged::\t',set(array))
-	return tuple(array)
+	print('\n::merged::\t',(array))
+	return array
