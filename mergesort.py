@@ -26,9 +26,6 @@ def ms_merge(value,array):
 	if array:
 		for i in range(length):
 			print('\t\ti',i,'\t','array\t',array, value)
-			if length == 1:
-				array.append(value)
-				return array
 			if array[-1-i] < value:
 				if i == 0:
 					array.append(value)
