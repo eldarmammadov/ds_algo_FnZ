@@ -9,6 +9,7 @@ def ms(array):
 		print('array[0]>>>',array[0])
 		print('buffer\t', buffer)
 		result= ms_merge(array[0], buffer)
+		print('\tresult', result)
 		return result
 	else:
 		ms(array[:middle])
@@ -29,8 +30,12 @@ def ms_merge(value,array):
 				array.append(value)
 				return array
 			if array[-1-i] < value:
-				before_i = array[length-1-i:]
-				after_i_ext=array[:length-1-i]
+				if i == 0:
+					array.append(value)
+					return array
+					break
+				before_i = array[:length-1-i]
+				after_i_ext=array[length-1-i:]
 				print('\t0\tbuff\t',before_i,'\tbuff0\t',after_i_ext,'\tarray',array)
 				array=before_i
 				print('\t1\tbuff\t',before_i,'\tbuff0\t',after_i_ext,'\tarray',array)
@@ -41,7 +46,7 @@ def ms_merge(value,array):
 				return array
 				break
 		else:
-			array = [value]+array
+			array.insert(0,value)
 			print('else array\t',array)
 			return array
 	else:
