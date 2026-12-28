@@ -34,8 +34,8 @@ def ms_merge(value,array):
 					array.append(value)
 					return array
 					break
-				before_i = array[:length-1-i]
-				after_i_ext=array[length-1-i:]
+				before_i = array[:length-i]
+				after_i_ext=array[length-i:]
 				print('\t0\tbuff\t',before_i,'\tbuff0\t',after_i_ext,'\tarray',array)
 				array=before_i
 				print('\t1\tbuff\t',before_i,'\tbuff0\t',after_i_ext,'\tarray',array)
