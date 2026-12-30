@@ -1,7 +1,8 @@
 buffer = []
+c = 0
 
 def ms(array):
-	global buffer
+	global buffer, c
 	length = len(array)
 	middle = length // 2
 	print('\tarray\t',array)
@@ -12,9 +13,14 @@ def ms(array):
 		print('\tresult', result)
 		return result
 	else:
-		ms(array[:middle])
-		ms(array[middle:])
-	print('finish')
+		left = ms(array[:middle])
+		right = ms(array[middle:])
+	print('<<<finished ', left)
+	print('counter::', c)
+	print('finished>>>', right)
+	print('counter<:>', c)
+	c += 1
+	print('::buffer::', buffer)
 	return buffer
 	
 def ms_merge(value,array):
@@ -53,3 +59,8 @@ def ms_merge(value,array):
 	
 	
 a=[2,3,1,4,6,5]
+
+
+if __name__ == '__main__':
+	ms(a)
+
